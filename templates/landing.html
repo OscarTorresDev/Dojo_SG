@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm text-center">
+    <h1 class="display-4 fw-bold">Bienvenido al Dojo</h1>
+    <p class="fs-4">Gestión integral de clases, alumnos y calificaciones de Karate.</p>
+    {% if not user.is_authenticated %}
+        <a class="btn btn-primary btn-lg" href="{% url 'login' %}">Iniciar Sesión</a>
+    {% else %}
+        <a class="btn btn-success btn-lg" href="{% url 'dashboard' %}">Ir a mi Panel</a>
+    {% endif %}
+</div>
+{% endblock %}

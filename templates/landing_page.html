@@ -1,0 +1,1505 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Bienvenido al Dojo S.G.{% endblock %}
+
+{% block content %}
+<style>
+    :root {
+        --dojo-red: #e31837;
+        --dojo-red-dark: #b01030;
+        --dojo-red-glow: rgba(227, 24, 55, 0.5);
+        --dojo-black: #0a0a0a;
+        --dojo-dark: #111111;
+        --dojo-gray: #1a1a1a;
+        --dojo-light: #f5f5f5;
+    }
+
+    /* Animaciones */
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(40px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+    }
+
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateX(-30px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes countUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shimmer {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+    }
+
+    /* Hero Section */
+    .hero {
+        background: linear-gradient(160deg, rgba(10, 10, 10, 0.95) 0%, rgba(10, 10, 10, 0.7) 50%, rgba(227, 24, 55, 0.3) 100%), 
+                    url('https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=2942&auto=format&fit=crop') no-repeat center center;
+        background-size: cover;
+        background-attachment: fixed;
+        color: white;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 80%;
+        height: 200%;
+        background: radial-gradient(ellipse, rgba(227, 24, 55, 0.15) 0%, transparent 70%);
+        pointer-events: none;
+    }
+
+    .hero::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 200px;
+        background: linear-gradient(to top, var(--dojo-black) 0%, transparent 100%);
+        pointer-events: none;
+    }
+
+    .hero-content {
+        animation: fadeInUp 1s ease-out;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(227, 24, 55, 0.2);
+        border: 1px solid rgba(227, 24, 55, 0.5);
+        padding: 8px 20px;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 25px;
+        animation: fadeInUp 0.8s ease-out;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.5rem, 8vw, 5.5rem);
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: -2px;
+        line-height: 1;
+        margin-bottom: 0;
+    }
+
+    .hero h1 .text-accent {
+        color: var(--dojo-red);
+        display: block;
+    }
+
+    .hero .lead {
+        font-size: 1.25rem;
+        max-width: 550px;
+        opacity: 0.85;
+        line-height: 1.7;
+        margin: 30px 0;
+    }
+
+    .btn-dojo {
+        background: var(--dojo-red);
+        border: none;
+        color: white;
+        padding: 18px 40px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 0.9rem;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    .btn-dojo::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s;
+        z-index: -1;
+    }
+
+    .btn-dojo:hover {
+        background: var(--dojo-red-dark);
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px var(--dojo-red-glow);
+    }
+
+    .btn-dojo:hover::before {
+        left: 100%;
+    }
+
+    .btn-dojo-outline {
+        background: transparent;
+        border: 2px solid rgba(255,255,255,0.3);
+        color: white;
+        padding: 16px 38px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+    }
+
+    .btn-dojo-outline:hover {
+        background: white;
+        color: var(--dojo-black);
+        border-color: white;
+    }
+
+    /* Stats Section */
+    .stats-section {
+        background: var(--dojo-black);
+        padding: 80px 0;
+        margin-top: -1px;
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 30px 20px;
+        border-right: 1px solid rgba(255,255,255,0.1);
+        animation: countUp 0.8s ease-out forwards;
+        opacity: 0;
+    }
+
+    .stat-item:last-child {
+        border-right: none;
+    }
+
+    .stat-item:nth-child(1) { animation-delay: 0.1s; }
+    .stat-item:nth-child(2) { animation-delay: 0.2s; }
+    .stat-item:nth-child(3) { animation-delay: 0.3s; }
+    .stat-item:nth-child(4) { animation-delay: 0.4s; }
+
+    .stat-number {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: var(--dojo-red);
+        line-height: 1;
+        margin-bottom: 10px;
+    }
+
+    .stat-label {
+        color: rgba(255,255,255,0.6);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 0.8rem;
+    }
+
+    /* Section Titles */
+    .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+        font-weight: 900;
+        font-size: clamp(2rem, 5vw, 3rem);
+        text-transform: uppercase;
+        letter-spacing: -1px;
+        color: var(--dojo-black);
+        position: relative;
+    }
+
+    .section-title span {
+        color: var(--dojo-red);
+    }
+
+    .section-subtitle {
+        text-align: center;
+        color: #666;
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: -40px auto 60px;
+        line-height: 1.7;
+    }
+
+    /* Disciplines Cards */
+    #clases {
+        background: var(--dojo-light);
+        padding: 100px 0;
+    }
+
+    .discipline-card {
+        background: white;
+        border: none;
+        border-radius: 0;
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        overflow: hidden;
+        position: relative;
+        height: 100%;
+    }
+
+    .discipline-card::before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: var(--dojo-red);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s ease;
+    }
+
+    .discipline-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+    }
+
+    .discipline-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .discipline-card .card-img-wrapper {
+        height: 220px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .discipline-card .card-img-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+    .discipline-card:hover .card-img-wrapper img {
+        transform: scale(1.1);
+    }
+
+    .discipline-card .card-img-wrapper::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 100px;
+        background: linear-gradient(to top, white 0%, transparent 100%);
+    }
+
+    .card-icon {
+        width: 70px;
+        height: 70px;
+        background: var(--dojo-red);
+        color: white;
+        font-size: 1.8rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: -35px auto 20px;
+        position: relative;
+        z-index: 2;
+        transition: all 0.3s ease;
+    }
+
+    .discipline-card:hover .card-icon {
+        background: var(--dojo-black);
+        transform: rotate(10deg) scale(1.1);
+    }
+
+    .card-title {
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--dojo-black);
+        font-size: 1.3rem;
+    }
+
+    .card-text {
+        color: #666;
+        line-height: 1.8;
+        font-size: 0.95rem;
+    }
+
+    .card-link {
+        color: var(--dojo-red);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.85rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .card-link:hover {
+        color: var(--dojo-black);
+        gap: 15px;
+    }
+
+    /* Senseis Section */
+    #profesores {
+        background: linear-gradient(180deg, var(--dojo-black) 0%, var(--dojo-gray) 100%);
+        color: white;
+        padding: 100px 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    #profesores::before {
+        content: '道場';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 25vw;
+        color: rgba(255,255,255,0.02);
+        font-weight: 900;
+        pointer-events: none;
+    }
+
+    #profesores .section-title {
+        color: white;
+    }
+
+    .sensei-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255,255,255,0.08);
+        padding: 50px 40px;
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+        height: 100%;
+    }
+
+    .sensei-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 0;
+        background: var(--dojo-red);
+        transition: height 0.4s ease;
+    }
+
+    .sensei-card:hover {
+        background: rgba(255, 255, 255, 0.06);
+        transform: translateY(-10px);
+        border-color: rgba(227, 24, 55, 0.3);
+    }
+
+    .sensei-card:hover::before {
+        height: 100%;
+    }
+
+    .sensei-img-wrapper {
+        position: relative;
+        display: inline-block;
+        margin-bottom: 25px;
+    }
+
+    .sensei-img-wrapper::before {
+        content: '';
+        position: absolute;
+        inset: -8px;
+        border: 2px solid var(--dojo-red);
+        opacity: 0;
+        transition: all 0.4s ease;
+    }
+
+    .sensei-card:hover .sensei-img-wrapper::before {
+        opacity: 1;
+        inset: -12px;
+    }
+
+    .sensei-card img {
+        width: 140px;
+        height: 140px;
+        object-fit: cover;
+        filter: grayscale(30%);
+        transition: all 0.4s ease;
+    }
+
+    .sensei-card:hover img {
+        filter: grayscale(0%);
+    }
+
+    .sensei-card h5 {
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 1.2rem;
+        margin-bottom: 5px;
+    }
+
+    .sensei-card .text-muted {
+        color: var(--dojo-red) !important;
+        font-weight: 600;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+    }
+
+    .sensei-card p:last-child {
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.8;
+        font-size: 0.95rem;
+    }
+
+    /* Testimonials */
+    .testimonials-section {
+        background: white;
+        padding: 100px 0;
+    }
+
+    .testimonial-card {
+        background: var(--dojo-light);
+        padding: 40px;
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+    .testimonial-card::before {
+        content: '"';
+        position: absolute;
+        top: 20px;
+        left: 30px;
+        font-size: 6rem;
+        color: var(--dojo-red);
+        opacity: 0.15;
+        font-family: Georgia, serif;
+        line-height: 1;
+    }
+
+    .testimonial-card:hover {
+        box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    }
+
+    .testimonial-text {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #444;
+        font-style: italic;
+        margin-bottom: 25px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .testimonial-author img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .testimonial-author-name {
+        font-weight: 700;
+        color: var(--dojo-black);
+        margin-bottom: 0;
+    }
+
+    .testimonial-author-title {
+        font-size: 0.85rem;
+        color: var(--dojo-red);
+    }
+
+    /* CTA Section */
+    .cta-section {
+        background: var(--dojo-red);
+        padding: 100px 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cta-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('https://images.unsplash.com/photo-1564415315949-7a0c4c73aab4?q=80&w=2874&auto=format&fit=crop') center center;
+        background-size: cover;
+        opacity: 0.1;
+    }
+
+    .cta-content {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        color: white;
+    }
+
+    .cta-content h2 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 900;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+    }
+
+    .cta-content p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto 40px;
+    }
+
+    .btn-cta {
+        background: white;
+        color: var(--dojo-red);
+        padding: 18px 50px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn-cta:hover {
+        background: var(--dojo-black);
+        color: white;
+        transform: scale(1.05);
+    }
+
+    /* Estilos del formulario de registro */
+    .registration-section {
+        background: white;
+        padding: 100px 0;
+    }
+
+    .registration-form {
+        max-width: 700px;
+        margin: 0 auto;
+        background: white;
+        padding: 50px;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+        position: relative;
+    }
+
+    .registration-form::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, var(--dojo-red) 0%, var(--dojo-black) 100%);
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    .form-label {
+        font-weight: 700;
+        color: var(--dojo-black);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.85rem;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .form-control {
+        border: 2px solid #e0e0e0;
+        border-radius: 0;
+        padding: 15px 20px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: var(--dojo-red);
+        box-shadow: 0 0 0 0.2rem rgba(227, 24, 55, 0.15);
+        outline: none;
+    }
+
+    .form-control.is-invalid {
+        border-color: #dc3545;
+    }
+
+    .form-control.is-valid {
+        border-color: #28a745;
+    }
+
+    .invalid-feedback {
+        display: block;
+        color: #dc3545;
+        font-size: 0.875rem;
+        margin-top: 8px;
+        font-weight: 500;
+    }
+
+    .valid-feedback {
+        display: block;
+        color: #28a745;
+        font-size: 0.875rem;
+        margin-top: 8px;
+        font-weight: 500;
+    }
+
+    .form-select {
+        border: 2px solid #e0e0e0;
+        border-radius: 0;
+        padding: 15px 20px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-select:focus {
+        border-color: var(--dojo-red);
+        box-shadow: 0 0 0 0.2rem rgba(227, 24, 55, 0.15);
+        outline: none;
+    }
+
+    .form-check-input:checked {
+        background-color: var(--dojo-red);
+        border-color: var(--dojo-red);
+    }
+
+    .btn-submit {
+        width: 100%;
+        background: var(--dojo-red);
+        color: white;
+        border: none;
+        padding: 18px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        margin-top: 20px;
+    }
+
+    .btn-submit:hover {
+        background: var(--dojo-black);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-submit:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+    }
+
+    /* Estilos del chatbot */
+    .chatbot-container {
+        position: fixed;
+        bottom: 100px;
+        right: 30px;
+        z-index: 1000;
+    }
+
+    .chatbot-toggle {
+        width: 60px;
+        height: 60px;
+        background: var(--dojo-red);
+        color: white;
+        border-radius: 50%;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        box-shadow: 0 8px 25px rgba(227, 24, 55, 0.4);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .chatbot-toggle:hover {
+        background: var(--dojo-black);
+        transform: scale(1.1);
+    }
+
+    .chatbot-window {
+        position: absolute;
+        bottom: 80px;
+        right: 0;
+        width: 350px;
+        height: 500px;
+        background: white;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        border-radius: 0;
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .chatbot-window.active {
+        display: flex;
+    }
+
+    .chatbot-header {
+        background: var(--dojo-red);
+        color: white;
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .chatbot-header h4 {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .chatbot-close {
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        padding: 0;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .chatbot-messages {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+        background: #f8f9fa;
+    }
+
+    .chat-message {
+        margin-bottom: 15px;
+        display: flex;
+        gap: 10px;
+    }
+
+    .chat-message.bot .message-bubble {
+        background: white;
+        color: var(--dojo-black);
+        border: 1px solid #e0e0e0;
+    }
+
+    .chat-message.user .message-bubble {
+        background: var(--dojo-red);
+        color: white;
+        margin-left: auto;
+    }
+
+    .message-bubble {
+        padding: 12px 16px;
+        border-radius: 12px;
+        max-width: 80%;
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .chat-message.user {
+        flex-direction: row-reverse;
+    }
+
+    .chat-options {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+    .chat-option-btn {
+        background: white;
+        border: 2px solid var(--dojo-red);
+        color: var(--dojo-red);
+        padding: 10px 15px;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-align: left;
+    }
+
+    .chat-option-btn:hover {
+        background: var(--dojo-red);
+        color: white;
+    }
+
+    .chatbot-input {
+        padding: 15px;
+        border-top: 1px solid #e0e0e0;
+        display: flex;
+        gap: 10px;
+    }
+
+    .chatbot-input input {
+        flex: 1;
+        border: 1px solid #e0e0e0;
+        padding: 10px 15px;
+        border-radius: 20px;
+        outline: none;
+    }
+
+    .chatbot-input input:focus {
+        border-color: var(--dojo-red);
+    }
+
+    .chatbot-input button {
+        background: var(--dojo-red);
+        border: none;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .chatbot-input button:hover {
+        background: var(--dojo-black);
+    }
+
+    /* Estilos del botón de WhatsApp */
+    .whatsapp-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        background: #25d366;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        z-index: 999;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+
+    .whatsapp-float:hover {
+        background: #128c7e;
+        color: white;
+        transform: scale(1.1);
+    }
+
+    /* Responsive */
+    @media (max-width: 991px) {
+        .stat-item {
+            border-right: none;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hero {
+            background-attachment: scroll;
+            min-height: auto;
+            padding: 120px 0 80px;
+        }
+        .stats-section {
+            padding: 50px 0;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+        }
+        #clases, #profesores, .testimonials-section, .cta-section {
+            padding: 70px 0;
+        }
+        .chatbot-window {
+            width: calc(100vw - 40px);
+            right: 20px;
+        }
+        .chatbot-container {
+            right: 20px;
+        }
+        .registration-form {
+            padding: 30px 20px;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<div class="hero">
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-fire"></i> Más de 20 años formando campeones
+            </div>
+            <h1 class="display-4">
+                Forja tu cuerpo
+                <span class="text-accent">y espíritu</span>
+            </h1>
+            <p class="lead">Descubre el camino de las artes marciales en un ambiente de respeto, disciplina y superación personal.</p>
+            <div class="d-flex gap-3 flex-wrap">
+                <a href="#clases" class="btn btn-dojo btn-lg">Ver nuestras clases</a>
+                {% if not user.is_authenticated %}
+                <a href="{% url 'login' %}" class="btn btn-dojo-outline btn-lg">Acceso Miembros</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Section -->
+<div class="stats-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-6 col-lg-3">
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Estudiantes Activos</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-item">
+                    <div class="stat-number">25</div>
+                    <div class="stat-label">Años de Experiencia</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-item">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">Cinturones Negros</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Satisfacción</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sección de Clases -->
+<section id="clases">
+    <div class="container">
+        <h2 class="section-title">Nuestras <span>Disciplinas</span></h2>
+        <p class="section-subtitle">Programas diseñados para todas las edades y niveles de experiencia</p>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="discipline-card card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=2942&auto=format&fit=crop" alt="Karate-Do">
+                    </div>
+                    <div class="card-body text-center px-4 pb-4">
+                        <div class="card-icon"><i class="fas fa-fist-raised"></i></div>
+                        <h5 class="card-title">Karate-Do</h5>
+                        <p class="card-text">Aprende el arte de la mano vacía, desarrollando técnicas de golpeo, patadas, y defensas. Ideal para todas las edades.</p>
+                        <a href="#" class="card-link">Más información <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="discipline-card card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1564415315949-7a0c4c73aab4?q=80&w=2874&auto=format&fit=crop" alt="Defensa Personal">
+                    </div>
+                    <div class="card-body text-center px-4 pb-4">
+                        <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h5 class="card-title">Defensa Personal</h5>
+                        <p class="card-text">Técnicas prácticas y efectivas para situaciones reales. Gana confianza y seguridad en ti mismo.</p>
+                        <a href="#" class="card-link">Más información <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="discipline-card card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1599474924187-334a4ae5bd3c?q=80&w=2883&auto=format&fit=crop" alt="Clases Infantiles">
+                    </div>
+                    <div class="card-body text-center px-4 pb-4">
+                        <div class="card-icon"><i class="fas fa-child"></i></div>
+                        <h5 class="card-title">Clases Infantiles</h5>
+                        <p class="card-text">Nuestros programas para niños fomentan la disciplina, el respeto y la coordinación a través del juego.</p>
+                        <a href="#" class="card-link">Más información <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sección de Profesores -->
+<section id="profesores">
+    <div class="container position-relative" style="z-index: 1;">
+        <h2 class="section-title">Conoce a nuestros <span>Senseis</span></h2>
+        <p class="section-subtitle" style="color: rgba(255,255,255,0.6);">Instructores certificados con décadas de experiencia y pasión por la enseñanza</p>
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-5 col-md-6">
+                <div class="sensei-card text-center">
+                    <div class="sensei-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1583468982228-19f19164aee2?q=80&w=2913&auto=format&fit=crop" class="rounded-circle" alt="Sensei Kenshin">
+                    </div>
+                    <h5>Sensei Kenshin</h5>
+                    <p class="text-muted">Cinturón Negro 5º Dan - Karate</p>
+                    <p>Con más de 20 años de experiencia, el Sensei Kenshin es un experto en la enseñanza de las técnicas tradicionales y la filosofía del Karate-Do.</p>
+                </div>
+            </div>
+            <div class="col-lg-5 col-md-6">
+                <div class="sensei-card text-center">
+                    <div class="sensei-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=2574&auto=format&fit=crop" class="rounded-circle" alt="Sensei Yumi">
+                    </div>
+                    <h5>Sensei Yumi</h5>
+                    <p class="text-muted">Cinturón Negro 3º Dan - Defensa Personal</p>
+                    <p>Especializada en defensa personal para mujeres y niños, la Sensei Yumi enfoca sus clases en la autoconfianza y la aplicación práctica de las técnicas.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section">
+    <div class="container">
+        <h2 class="section-title">Lo que dicen <span>nuestros alumnos</span></h2>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="testimonial-card h-100">
+                    <p class="testimonial-text">El dojo cambió mi vida. No solo aprendí a defenderme, sino que encontré disciplina y confianza en mí mismo.</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=2574&auto=format&fit=crop" alt="Carlos M.">
+                        <div>
+                            <p class="testimonial-author-name">Carlos M.</p>
+                            <span class="testimonial-author-title">Cinturón Marrón</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="testimonial-card h-100">
+                    <p class="testimonial-text">Mis hijos han mejorado increíblemente en disciplina y respeto. Los senseis son extraordinarios con los niños.</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=2574&auto=format&fit=crop" alt="María L.">
+                        <div>
+                            <p class="testimonial-author-name">María L.</p>
+                            <span class="testimonial-author-title">Madre de 2 alumnos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="testimonial-card h-100">
+                    <p class="testimonial-text">Después de 3 años, puedo decir que el karate es más que un deporte. Es un camino de vida que te transforma.</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=2574&auto=format&fit=crop" alt="Roberto S.">
+                        <div>
+                            <p class="testimonial-author-name">Roberto S.</p>
+                            <span class="testimonial-author-title">Cinturón Negro 1º Dan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="cta-content">
+        <h2>¿Listo para comenzar tu camino?</h2>
+        <p>Únete a nuestra familia y descubre el poder del karate tradicional. Primera clase de prueba totalmente gratis.</p>
+        <a href="#registro" class="btn btn-cta">Reserva tu clase gratis</a>
+    </div>
+</section>
+
+<!-- Nueva sección de registro -->
+<section id="registro" class="registration-section">
+    <div class="container">
+        <h2 class="section-title">Regístrate <span>ahora</span></h2>
+        <p class="section-subtitle">Completa el formulario y comienza tu transformación hoy mismo</p>
+        
+        <div class="registration-form">
+            <form id="registrationForm" novalidate>
+                <div class="form-group">
+                    <label for="nombre" class="form-label">Nombre completo *</label>
+                    <input type="text" class="form-control" id="nombre" name="nombre" required>
+                    <div class="invalid-feedback"></div>
+                    <div class="valid-feedback">¡Perfecto!</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email" class="form-label">Correo electrónico *</label>
+                    <input type="email" class="form-control" id="email" name="email" required>
+                    <div class="invalid-feedback"></div>
+                    <div class="valid-feedback">¡Email válido!</div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="telefono" class="form-label">Teléfono *</label>
+                            <input type="tel" class="form-control" id="telefono" name="telefono" required>
+                            <div class="invalid-feedback"></div>
+                            <div class="valid-feedback">¡Número válido!</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="edad" class="form-label">Edad *</label>
+                            <input type="number" class="form-control" id="edad" name="edad" min="5" max="100" required>
+                            <div class="invalid-feedback"></div>
+                            <div class="valid-feedback">¡Excelente!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="disciplina" class="form-label">Disciplina de interés *</label>
+                    <select class="form-select" id="disciplina" name="disciplina" required>
+                        <option value="">Selecciona una disciplina</option>
+                        <option value="karate">Karate-Do</option>
+                        <option value="defensa">Defensa Personal</option>
+                        <option value="infantil">Clases Infantiles</option>
+                    </select>
+                    <div class="invalid-feedback"></div>
+                    <div class="valid-feedback">¡Buena elección!</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="experiencia" class="form-label">Nivel de experiencia</label>
+                    <select class="form-select" id="experiencia" name="experiencia">
+                        <option value="ninguna">Sin experiencia</option>
+                        <option value="principiante">Principiante</option>
+                        <option value="intermedio">Intermedio</option>
+                        <option value="avanzado">Avanzado</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensaje" class="form-label">Mensaje o consultas</label>
+                    <textarea class="form-control" id="mensaje" name="mensaje" rows="4" placeholder="¿Tienes alguna pregunta o comentario?"></textarea>
+                </div>
+
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="terminos" name="terminos" required>
+                    <label class="form-check-label" for="terminos">
+                        Acepto los términos y condiciones y la política de privacidad *
+                    </label>
+                    <div class="invalid-feedback"></div>
+                </div>
+
+                <button type="submit" class="btn btn-submit">
+                    <i class="fas fa-paper-plane me-2"></i> Enviar registro
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Botón flotante de WhatsApp -->
+<a href="https://wa.me/573157550635?text=Hola,%20me%20gustaría%20obtener%20más%20información%20sobre%20el%20Dojo%20S.G." 
+   class="whatsapp-float" 
+   target="_blank" 
+   rel="noopener noreferrer"
+   title="Contáctanos por WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Chatbot -->
+<div class="chatbot-container">
+    <button class="chatbot-toggle" id="chatbotToggle">
+        <i class="fas fa-comments"></i>
+    </button>
+    
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <h4>Asistente Virtual</h4>
+            <button class="chatbot-close" id="chatbotClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="chat-message bot">
+                <div class="message-bubble">
+                    ¡Hola! Soy el asistente virtual del Dojo S.G. ¿En qué puedo ayudarte hoy?
+                </div>
+            </div>
+            <div class="chat-options">
+                <button class="chat-option-btn" data-option="horarios">📅 Ver horarios de clases</button>
+                <button class="chat-option-btn" data-option="precios">💰 Consultar precios</button>
+                <button class="chat-option-btn" data-option="ubicacion">📍 ¿Dónde están ubicados?</button>
+                <button class="chat-option-btn" data-option="clase-prueba">🥋 Agendar clase de prueba</button>
+            </div>
+        </div>
+        
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Escribe tu mensaje...">
+            <button id="chatSend"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('registrationForm');
+    
+    // Validaciones personalizadas
+    const validators = {
+        nombre: function(value) {
+            if (value.trim().length < 3) {
+                return 'El nombre debe tener al menos 3 caracteres';
+            }
+            if (!/^[a-záéíóúñA-ZÁÉÍÓÚÑ\s]+$/.test(value)) {
+                return 'El nombre solo puede contener letras';
+            }
+            return null;
+        },
+        email: function(value) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(value)) {
+                return 'Por favor ingresa un email válido';
+            }
+            return null;
+        },
+        telefono: function(value) {
+            const phoneRegex = /^[0-9]{7,10}$/;
+            if (!phoneRegex.test(value.replace(/\s/g, ''))) {
+                return 'El teléfono debe tener entre 7 y 10 dígitos';
+            }
+            return null;
+        },
+        edad: function(value) {
+            const edad = parseInt(value);
+            if (isNaN(edad) || edad < 5 || edad > 100) {
+                return 'La edad debe estar entre 5 y 100 años';
+            }
+            return null;
+        },
+        disciplina: function(value) {
+            if (!value) {
+                return 'Por favor selecciona una disciplina';
+            }
+            return null;
+        },
+        terminos: function(value, element) {
+            if (!element.checked) {
+                return 'Debes aceptar los términos y condiciones';
+            }
+            return null;
+        }
+    };
+
+    // Validar campo individual
+    function validateField(field) {
+        const value = field.value;
+        const name = field.name;
+        const validator = validators[name];
+        
+        if (!validator) return true;
+        
+        const error = validator(value, field);
+        const feedbackElement = field.parentElement.querySelector('.invalid-feedback');
+        
+        if (error) {
+            field.classList.add('is-invalid');
+            field.classList.remove('is-valid');
+            if (feedbackElement) {
+                feedbackElement.textContent = error;
+            }
+            return false;
+        } else {
+            field.classList.remove('is-invalid');
+            field.classList.add('is-valid');
+            return true;
+        }
+    }
+
+    // Agregar event listeners para validación en tiempo real
+    const fieldsToValidate = ['nombre', 'email', 'telefono', 'edad', 'disciplina', 'terminos'];
+    fieldsToValidate.forEach(fieldName => {
+        const field = document.getElementById(fieldName);
+        if (field) {
+            field.addEventListener('blur', () => validateField(field));
+            field.addEventListener('input', () => {
+                if (field.classList.contains('is-invalid')) {
+                    validateField(field);
+                }
+            });
+        }
+    });
+
+    // Validar formulario completo al enviar
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        let isValid = true;
+        fieldsToValidate.forEach(fieldName => {
+            const field = document.getElementById(fieldName);
+            if (field && !validateField(field)) {
+                isValid = false;
+            }
+        });
+
+        if (isValid) {
+            // Aquí puedes enviar el formulario a tu backend Django
+            const formData = new FormData(form);
+            
+            // Simulación de envío exitoso
+            alert('¡Registro exitoso! Nos pondremos en contacto contigo pronto.');
+            form.reset();
+            
+            // Remover clases de validación
+            form.querySelectorAll('.is-valid, .is-invalid').forEach(el => {
+                el.classList.remove('is-valid', 'is-invalid');
+            });
+            
+            // Scroll al inicio
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+            // Scroll al primer campo con error
+            const firstError = form.querySelector('.is-invalid');
+            if (firstError) {
+                firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+    });
+
+    const chatbotToggle = document.getElementById('chatbotToggle');
+    const chatbotWindow = document.getElementById('chatbotWindow');
+    const chatbotClose = document.getElementById('chatbotClose');
+    const chatbotMessages = document.getElementById('chatbotMessages');
+    const chatInput = document.getElementById('chatInput');
+    const chatSend = document.getElementById('chatSend');
+
+    // Toggle chatbot
+    chatbotToggle.addEventListener('click', () => {
+        chatbotWindow.classList.toggle('active');
+    });
+
+    chatbotClose.addEventListener('click', () => {
+        chatbotWindow.classList.remove('active');
+    });
+
+    // Respuestas del bot
+    const botResponses = {
+        'horarios': {
+            message: 'Nuestros horarios son:\n\n📅 Lunes a Viernes:\n- Infantil: 4:00 PM - 5:30 PM\n- Adultos: 6:00 PM - 8:00 PM\n\n📅 Sábados:\n- Infantil: 9:00 AM - 11:00 AM\n- Adultos: 11:00 AM - 1:00 PM',
+            options: ['precios', 'ubicacion', 'clase-prueba']
+        },
+        'precios': {
+            message: '💰 Nuestras tarifas son:\n\n- Mensualidad: $150.000\n- Trimestral: $400.000 (ahorra $50.000)\n- Semestral: $750.000 (ahorra $150.000)\n\n✨ Primera clase GRATIS',
+            options: ['horarios', 'ubicacion', 'clase-prueba']
+        },
+        'ubicacion': {
+            message: '📍 Nos encontramos en:\nCalle 123 #45-67\nBarrio Centro\nCiudad, Colombia\n\n¿Te gustaría que te enviemos la ubicación por WhatsApp?',
+            options: ['horarios', 'precios', 'clase-prueba']
+        },
+        'clase-prueba': {
+            message: '🥋 ¡Excelente! Para agendar tu clase de prueba gratuita, por favor completa el formulario de registro en la página o contáctanos por WhatsApp al 315 755 0635.\n\n¿Necesitas algo más?',
+            options: ['horarios', 'precios', 'ubicacion']
+        }
+    };
+
+    // Manejar opciones del chatbot
+    document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('chat-option-btn')) {
+            const option = e.target.dataset.option;
+            
+            // Agregar mensaje del usuario
+            addMessage('user', e.target.textContent);
+            
+            // Remover opciones anteriores
+            document.querySelector('.chat-options')?.remove();
+            
+            // Agregar respuesta del bot después de un delay
+            setTimeout(() => {
+                const response = botResponses[option];
+                addMessage('bot', response.message);
+                
+                // Agregar nuevas opciones
+                if (response.options) {
+                    addOptions(response.options);
+                }
+            }, 500);
+        }
+    });
+
+    // Enviar mensaje del chat
+    function sendChatMessage() {
+        const message = chatInput.value.trim();
+        if (message) {
+            addMessage('user', message);
+            chatInput.value = '';
+            
+            // Respuesta automática
+            setTimeout(() => {
+                addMessage('bot', 'Gracias por tu mensaje. Un asesor se pondrá en contacto contigo pronto. También puedes contactarnos directamente por WhatsApp.');
+            }, 800);
+        }
+    }
+
+    chatSend.addEventListener('click', sendChatMessage);
+    chatInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            sendChatMessage();
+        }
+    });
+
+    // Agregar mensaje al chat
+    function addMessage(type, text) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `chat-message ${type}`;
+        messageDiv.innerHTML = `
+            <div class="message-bubble">${text.replace(/\n/g, '<br>')}</div>
+        `;
+        chatbotMessages.appendChild(messageDiv);
+        chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }
+
+    // Agregar opciones al chat
+    function addOptions(options) {
+        const optionsContainer = document.createElement('div');
+        optionsContainer.className = 'chat-options';
+        
+        const optionLabels = {
+            'horarios': '📅 Ver horarios de clases',
+            'precios': '💰 Consultar precios',
+            'ubicacion': '📍 ¿Dónde están ubicados?',
+            'clase-prueba': '🥋 Agendar clase de prueba'
+        };
+        
+        options.forEach(option => {
+            const btn = document.createElement('button');
+            btn.className = 'chat-option-btn';
+            btn.dataset.option = option;
+            btn.textContent = optionLabels[option];
+            optionsContainer.appendChild(btn);
+        });
+        
+        chatbotMessages.appendChild(optionsContainer);
+        chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }
+});
+</script>
+
+{% endblock %}

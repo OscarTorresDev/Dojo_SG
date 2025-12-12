@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header">
+            <h3>{{ titulo }}</h3>
+            <p><strong>Clase:</strong> {{ clase.nombre }}</p>
+        </div>
+        <div class="card-body">
+            <form method="get" class="row g-3 align-items-center mb-4">
+                <div class="col-auto">
+                    <label for="fecha" class="form-label">Seleccionar Fecha:</label>
+                </div>
+                <div class="col-auto">
+                    <input type="date" name="fecha" id="fecha" value="{{ fecha|date:'Y-m-d' }}" class="form-control">
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">Ver Fecha</button>
+                </div>
+            </form>
+
+            <hr>
+
+            <form method="post">
+                {% csrf_token %}
+                {{ formset.management_form }}
+                
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Estudiante</th>
+                                <th class="text-center">Presente</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for estudiante, form in estudiantes_con_forms %}
+                            <tr>
+                                <td>{{ estudiante.get_full_name }}</td>
+                                <td class="text-center">
+                                    <div class="form-check d-inline-block">
+                                        {{ form.presente }}
+                                    </div>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="2" class="text-center">No hay estudiantes inscritos en esta clase.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-3">
+                    <a href="{% url 'dashboard_profesor' %}" class="btn btn-secondary">Volver al Dashboard</a>
+                    <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Guardar Asistencia</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

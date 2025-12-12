@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% load static %} 
+
+{% block title %}Panel de SuperAdmin{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-4">👑 Panel de SuperAdmin</h1>
+<p class="lead">Bienvenido, {{ user.get_full_name|default:user.username }}. Tienes acceso total al sistema.</p>
+<hr>
+
+<div class="row">
+    <!-- Card de Gestión de Clases y Horarios -->
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-calendar-alt fa-2x text-primary"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5 class="card-title mb-0">Gestión de Clases y Horarios</h5>
+                    </div>
+                </div>
+                <p class="card-text">Crea, edita y elimina las clases disponibles en el dojo. Asigna profesores y define los horarios y niveles de cada grupo.</p>
+                <a href="{% url 'gestionar_horarios_clases' %}" class="btn btn-primary">
+                    Gestionar Clases
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card de Reportes de Asistencia -->
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-user-check fa-2x text-info"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5 class="card-title mb-0">Reporte de Asistencia</h5>
+                    </div>
+                </div>
+                <p class="card-text">Consulta el historial de asistencia de todos los estudiantes. Filtra por clase, alumno o rango de fechas para un seguimiento detallado.</p>
+                <a href="{% url 'ver_asistencia' %}" class="btn btn-info">
+                    Ver Reportes
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nueva Card de Gestión de Exámenes -->
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-pencil-alt fa-2x text-warning"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5 class="card-title mb-0">Gestión de Exámenes</h5>
+                    </div>
+                </div>
+                <p class="card-text">Programa, edita y elimina las fechas de exámenes. Define nombres, descripciones y niveles requeridos.</p>
+                <a href="{% url 'gestionar_examenes' %}" class="btn btn-warning">
+                    Gestionar Exámenes
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-2">
+    <!-- Card de Administración de Usuarios (Django Admin) -->
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-users-cog fa-2x text-danger"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5 class="card-title mb-0">Administración Avanzada</h5>
+                    </div>
+                </div>
+                <p class="card-text">Accede al panel de Django para una gestión detallada de usuarios, grupos y permisos del sistema.</p>
+                <a href="{% url 'admin:index' %}" class="btn btn-danger" target="_blank">
+                    Ir al Admin de Django
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card de Gestión de Administrativos -->
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-file-invoice-dollar fa-2x text-success"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5 class="card-title mb-0">Panel Administrativo</h5>
+                    </div>
+                </div>
+                <p class="card-text">Accede al panel de gestión de pagos, niveles de estudiantes y otras tareas administrativas.</p>
+                <a href="{% url 'dashboard_admin_staff' %}" class="btn btn-success">
+                    Ir a Administración
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

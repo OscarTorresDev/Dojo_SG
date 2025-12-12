@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Panel de Estudiante</h2>
+<div class="row">
+    <div class="col-md-4">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-header">Mi Perfil</div>
+            <div class="card-body">
+                <h5 class="card-title">{{ user.first_name }} {{ user.last_name }}</h5>
+                <p class="card-text">Cinturón: <strong>{{ user.nivel_cinturon }}</strong></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3>Mis Clases y Notas</h3>
+<table class="table table-striped bg-white">
+    <thead>
+        <tr>
+            <th>Clase</th>
+            <th>Horario</th>
+            <th>Profesor</th>
+            <th>Nota Actual</th>
+            <th>Observaciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for inscripcion in inscripciones %}
+        <tr>
+            <td>{{ inscripcion.clase.nombre }}</td>
+            <td>{{ inscripcion.clase.horario }}</td>
+            <td>{{ inscripcion.clase.profesor.first_name }}</td>
+            <td>
+                {% if inscripcion.nota_actual %}
+                    <span class="badge bg-success">{{ inscripcion.nota_actual }}</span>
+                {% else %}
+                    <span class="badge bg-secondary">Sin nota</span>
+                {% endif %}
+            </td>
+            <td>{{ inscripcion.observaciones }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No estás inscrito en ninguna clase aún.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

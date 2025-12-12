@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Gestión de Clases{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>{{ titulo }}</h1>
+        <a href="{% url 'crear_clase' %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Crear Nueva Clase
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Listado de Clases</h5>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col">Nombre</th>
+                            <th scope="col">Profesor</th>
+                            <th scope="col">Horario</th>
+                            <th scope="col">Nivel</th>
+                            <th scope="col">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for clase in clases %}
+                        <tr>
+                            <td>{{ clase.nombre }}</td>
+                            <td>{{ clase.profesor.get_full_name|default:'No asignado' }}</td>
+                            <td>{{ clase.horario }}</td>
+                            <td>{{ clase.nivel }}</td>
+                            <td>
+                                <a href="{% url 'editar_clase' clase.id %}" class="btn btn-sm btn-warning" title="Editar">
+                                    <i class="fas fa-pencil-alt"></i>
+                                </a>
+                                <a href="{% url 'eliminar_clase' clase.id %}" class="btn btn-sm btn-danger" title="Eliminar">
+                                    <i class="fas fa-trash-alt"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center">No hay clases registradas.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

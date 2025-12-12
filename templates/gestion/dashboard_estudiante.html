@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %}Mi Panel de Estudiante{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">🥋 Mi Panel de Estudiante</h1>
+    <p class="lead">¡Osu, {{ user.get_full_name }}! Aquí tienes un resumen de tu actividad y progreso en el dojo.</p>
+    
+    <div class="row">
+        <!-- Columna Principal: Progreso y Clases -->
+        <div class="col-lg-8">
+            <!-- Sección de Mi Progreso -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-chart-line"></i> Mi Progreso</h5>
+                </div>
+                <div class="card-body">
+                    <!-- Calificaciones -->
+                    <h6>Mis Calificaciones por Clase</h6>
+                    <div class="table-responsive mb-3">
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Clase</th>
+                                    <th>Nota Actual</th>
+                                    <th>Observaciones del Sensei</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for inscripcion in inscripciones %}
+                                <tr>
+                                    <td>{{ inscripcion.clase.nombre }}</td>
+                                    <td>
+                                        {% if inscripcion.nota_actual is not None %}
+                                            <span class="badge bg-info">{{ inscripcion.nota_actual }}</span>
+                                        {% else %}
+                                            <span class="text-muted">Sin calificar</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ inscripcion.observaciones|default:"Sin observaciones." }}</td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center">No estás inscrito en ninguna clase.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Última Asistencia -->
+                    <h6>Última Asistencia Registrada (5 más recientes)</h6>
+                    <ul class="list-group list-group-flush">
+                        {% for asistencia in asistencias %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>{{ asistencia.fecha|date:"d/m/Y" }} - {{ asistencia.clase.nombre }}</span>
+                            {% if asistencia.presente %}
+                                <span class="badge bg-success">Presente</span>
+                            {% else %}
+                                <span class="badge bg-danger">Ausente</span>
+                            {% endif %}
+                        </li>
+                        {% empty %}
+                        <li class="list-group-item">No tienes registros de asistencia.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Columna Lateral: Pagos y Exámenes -->
+        <div class="col-lg-4">
+            <!-- Sección de Pagos -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-wallet"></i> Mis Pagos</h5>
+                </div>
+                <div class="card-body">
+                    {% if ultimo_pago %}
+                        <h6>Último Pago Verificado</h6>
+                        <p>
+                            <strong>Fecha:</strong> {{ ultimo_pago.fecha_notificacion|date:"d/m/Y" }}<br>
+                            <strong>Monto:</strong> ${{ ultimo_pago.monto|intcomma }}<br>
+                            <strong>Período:</strong> {{ ultimo_pago.mes_correspondiente }}
+                        </p>
+                    {% else %}
+                        <p>No tienes pagos verificados registrados.</p>
+                    {% endif %}
+                    <div class="d-grid">
+                        <a href="{% url 'notificar_pago_estudiante' %}" class="btn btn-success">
+                            <i class="fas fa-paper-plane"></i> Notificar un Nuevo Pago
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección de Próximos Exámenes -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="fas fa-calendar-check"></i> Próximos Exámenes</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        {% for examen in examenes %}
+                        <li>
+                            <h6 class="mb-1">{{ examen.nombre }}</h6>
+                            <p class="mb-0"><small>{{ examen.fecha|date:"l, d \d\e F \d\e Y" }}</small></p>
+                            {% if examen.nivel_requerido %}
+                            <p><span class="badge bg-secondary">Nivel: {{ examen.nivel_requerido }}</span></p>
+                            {% endif %}
+                        </li>
+                        {% empty %}
+                        <li>No hay exámenes programados próximamente.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

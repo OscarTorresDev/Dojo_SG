@@ -1,0 +1,13 @@
+# Python / Entornos Virtuales
+venv/
+env/
+__pycache__/
+*.pyc
+*.log
+
+# Django
+*.sqlite3
+media
+static_root/
+local_settings.py  # Si usas esto para la configuración local
+**/settings.py  # Si tu settings contiene claves SECRET_KEY (deberías usar variables de entorno)

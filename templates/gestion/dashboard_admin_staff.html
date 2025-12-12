@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %} 
+
+{% block title %}Panel Administrativo{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3">📊 Panel Administrativo</h1>
+    {% if user.rol == 'admin_total' or user.is_superuser %}
+    <a href="{% url 'dashboard_superadmin' %}" class="btn btn-warning">Ir a SuperAdmin</a>
+    {% endif %}
+</div>
+
+<p class="lead">Bienvenido, {{ user.get_full_name|default:user.username }}. Este es tu centro de gestión de operaciones.</p>
+<hr>
+
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow border-left-success h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                            Finanzas & Tesorería
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">Gestión de Pagos</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-dollar-sign fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <a href="{% url 'registrar_pago' %}" class="btn btn-success btn-sm mb-2">
+                        <i class="fas fa-plus"></i> Registrar Nuevo Pago
+                    </a>
+                    <a href="{% url 'historial_pagos' %}" class="btn btn-outline-success btn-sm mb-2">
+                        <i class="fas fa-history"></i> Ver Historial de Pagos
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow border-left-primary h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            Gestión de Alumnos
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">Control de Estudiantes</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-user-graduate fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <p>Total de Estudiantes Activos: <strong>{{ total_estudiantes }}</strong></p>
+                    <a href="{% url 'gestionar_niveles' %}" class="btn btn-primary btn-sm">
+                        <i class="fas fa-level-up-alt"></i> Gestionar Niveles/Cinturones
+                    </a>
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-info">Otras Tareas Administrativas</h6>
+            </div>
+            <div class="card-body">
+                <a href="{% url 'gestionar_horarios_clases' %}" class="btn btn-outline-info btn-sm">Gestionar Horarios y Clases</a>
+                <a href="{% url 'ver_asistencia' %}" class="btn btn-outline-info btn-sm">Ver Asistencia</a>
+                <a href="{% url 'admin:index' %}" class="btn btn-outline-info btn-sm">Administración de Usuarios (Django Admin)</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

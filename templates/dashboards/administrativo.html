@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>💵 Panel Administrativo</h2>
+<p class="lead">Gestión de alumnos, pagos y reportes.</p>
+<hr>
+
+<div class="row mb-4">
+    <div class="col-12 d-flex justify-content-end">
+        <a href="{% url 'gestion_niveles' %}" class="btn btn-warning me-2">
+            Gestionar Niveles/Cinturones
+        </a>
+        <a href="{% url 'historial_pagos' %}" class="btn btn-info me-2">
+            Historial de Pagos
+        </a>
+        <a href="{% url 'registrar_pago' %}" class="btn btn-success">
+            Registrar Nuevo Pago
+        </a>
+    </div>
+</div>
+
+<h3>Estado de Pagos de Alumnos</h3>
+
+<table class="table table-striped table-bordered bg-white">
+    <thead class="table-primary">
+        <tr>
+            <th>Estudiante</th>
+            <th>Cinturón</th>
+            <th>Último Pago</th>
+            <th>Mes Cubierto</th>
+            <th>Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for estudiante, pago in estado_pagos.items %}
+        <tr>
+            <td>{{ estudiante.get_full_name|default:estudiante.username }}</td>
+            <td>{{ estudiante.nivel_cinturon|default:"-" }}</td>
+            <td>
+                {% if pago %}
+                    ${{ pago.monto|floatformat:2 }}
+                {% else %}
+                    N/A
+                {% endif %}
+            </td>
+            <td>
+                {% if pago %}
+                    {{ pago.mes_correspondiente }}
+                {% else %}
+                    <span class="badge bg-danger">Nunca Registrado</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if pago %}
+                    <span class="badge bg-success">Al día (Asumido)</span>
+                {% else %}
+                    <span class="badge bg-danger">Pendiente</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
